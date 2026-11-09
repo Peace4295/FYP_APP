@@ -93,10 +93,7 @@ class _GuidedPypScreenState extends State<GuidedPypScreen> {
       builder: (context) {
         return AlertDialog(
           title: const Text('Guided PYP Complete! 🎉'),
-          content: const Text(
-            'You completed 2025/26 Semester 2 Q1(a).\n\n'
-            'Later, this will update your Q1 Mastery and XP.',
-          ),
+          content: const Text( 'You completed 2025/26 Semester 2 Q1(a).\n\n' '+20 XP earned!\n' 'Q1 Mastery increased.\n' 'Today\'s goal completed.', ),
           actions: [
             TextButton(
               onPressed: () {

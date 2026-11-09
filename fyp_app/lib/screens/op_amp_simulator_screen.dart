@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:fyp_app/screens/guided_pyp_screen.dart';
 
 class OpAmpSimulatorScreen extends StatefulWidget {
   const OpAmpSimulatorScreen({super.key});
@@ -136,39 +137,47 @@ class _OpAmpSimulatorScreenState extends State<OpAmpSimulatorScreen> {
             //
             // For now, we use a simple visual placeholder.
             // Later we can replace this with a proper circuit diagram.
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Column(
-                  children: [
-                    const Icon(
-                      Icons.change_history,
-                      size: 80,
-                    ),
+           Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
 
-                    const SizedBox(height: 10),
+              child: Column(
+                children: [
+                  // CustomPaint lets us draw our own circuit diagram.
+                  SizedBox(
+                    height: 180,
+                    width: double.infinity,
 
-                    Text(
-                      isInverting
-                          ? 'Inverting Op-Amp'
-                          : 'Non-Inverting Op-Amp',
-                      style: const TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
+                    child: CustomPaint(
+                      painter: OpAmpCircuitPainter(
+                        isInverting: isInverting,
                       ),
                     ),
+                  ),
 
-                    const SizedBox(height: 6),
+                  const SizedBox(height: 8),
 
-                    Text(
-                      isInverting
-                          ? 'Av = -R₂ / R₁'
-                          : 'Av = 1 + R₂ / R₁',
+                  Text(
+                    isInverting
+                        ? 'Inverting Op-Amp'
+                        : 'Non-Inverting Op-Amp',
+                    style: const TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
                     ),
-                  ],
-                ),
+                  ),
+
+                  const SizedBox(height: 6),
+
+                  Text(
+                    isInverting
+                        ? 'Av = -R₂ / R₁'
+                        : 'Av = 1 + R₂ / R₁',
+                  ),
+                ],
               ),
             ),
+          ),
 
             const SizedBox(height: 28),
 
@@ -302,6 +311,30 @@ class _OpAmpSimulatorScreenState extends State<OpAmpSimulatorScreen> {
             const SizedBox(height: 20),
 
             // --------------------------------------------------
+// TRY GUIDED PYP BUTTON
+// --------------------------------------------------
+SizedBox(
+  width: double.infinity,
+  child: FilledButton.icon(
+    onPressed: () {
+      // Open the guided 2025/26 Sem 2 Q1(a) activity.
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => const GuidedPypScreen(),
+        ),
+      );
+    },
+
+    icon: const Icon(Icons.description_outlined),
+
+    label: const Text('Try Guided PYP'),
+  ),
+),
+
+const SizedBox(height: 12),
+
+            // --------------------------------------------------
             // RESET BUTTON
             // --------------------------------------------------
             OutlinedButton.icon(
@@ -405,5 +438,198 @@ class _OpAmpSimulatorScreenState extends State<OpAmpSimulatorScreen> {
         ),
       ),
     );
+  }
+}
+
+// ============================================================
+// OP-AMP CIRCUIT DRAWING
+// ============================================================
+//
+// CustomPainter allows Flutter to draw lines and shapes
+// directly onto the screen.
+//
+// For the MVP, we draw a simplified schematic rather than
+// using an image file.
+class OpAmpCircuitPainter extends CustomPainter {
+  final bool isInverting;
+
+  OpAmpCircuitPainter({
+    required this.isInverting,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    // Main drawing style.
+    final paint = Paint()
+      ..color = Colors.black87
+      ..strokeWidth = 2
+      ..style = PaintingStyle.stroke;
+
+    // Text style used for Vin, Vout, R1, R2, + and -.
+    const textStyle = TextStyle(
+      color: Colors.black87,
+      fontSize: 13,
+      fontWeight: FontWeight.w500,
+    );
+
+    // Helper function for drawing text.
+    void drawText(
+      String text,
+      double x,
+      double y,
+    ) {
+      final painter = TextPainter(
+        text: const TextSpan(
+          text: '',
+        ),
+        textDirection: TextDirection.ltr,
+      );
+
+      painter.text = TextSpan(
+        text: text,
+        style: textStyle,
+      );
+
+      painter.layout();
+      painter.paint(
+        canvas,
+        Offset(x, y),
+      );
+    }
+
+    final centreY = size.height / 2;
+
+    // --------------------------------------------------------
+    // DRAW OP-AMP TRIANGLE
+    // --------------------------------------------------------
+
+    final triangle = Path()
+      ..moveTo(size.width * 0.45, centreY - 50)
+      ..lineTo(size.width * 0.45, centreY + 50)
+      ..lineTo(size.width * 0.72, centreY)
+      ..close();
+
+    canvas.drawPath(
+      triangle,
+      paint,
+    );
+
+    // --------------------------------------------------------
+    // INPUT TERMINALS
+    // --------------------------------------------------------
+
+    final upperInputY = centreY - 25;
+    final lowerInputY = centreY + 25;
+
+    // Horizontal input wires.
+    canvas.drawLine(
+      Offset(size.width * 0.20, upperInputY),
+      Offset(size.width * 0.45, upperInputY),
+      paint,
+    );
+
+    canvas.drawLine(
+      Offset(size.width * 0.20, lowerInputY),
+      Offset(size.width * 0.45, lowerInputY),
+      paint,
+    );
+
+    // --------------------------------------------------------
+    // OUTPUT WIRE
+    // --------------------------------------------------------
+
+    canvas.drawLine(
+      Offset(size.width * 0.72, centreY),
+      Offset(size.width * 0.90, centreY),
+      paint,
+    );
+
+    drawText(
+      'Vout',
+      size.width * 0.82,
+      centreY - 25,
+    );
+
+    // --------------------------------------------------------
+    // + / - LABELS
+    // --------------------------------------------------------
+
+    if (isInverting) {
+      drawText(
+        '−',
+        size.width * 0.47,
+        upperInputY - 10,
+      );
+
+      drawText(
+        '+',
+        size.width * 0.47,
+        lowerInputY - 10,
+      );
+
+      drawText(
+        'Vin',
+        size.width * 0.05,
+        upperInputY - 10,
+      );
+    } else {
+      drawText(
+        '+',
+        size.width * 0.47,
+        upperInputY - 10,
+      );
+
+      drawText(
+        '−',
+        size.width * 0.47,
+        lowerInputY - 10,
+      );
+
+      drawText(
+        'Vin',
+        size.width * 0.05,
+        upperInputY - 10,
+      );
+    }
+
+    // --------------------------------------------------------
+    // FEEDBACK PATH
+    // --------------------------------------------------------
+
+    final feedbackPath = Path()
+      ..moveTo(size.width * 0.80, centreY)
+      ..lineTo(size.width * 0.80, centreY + 65)
+      ..lineTo(size.width * 0.45, centreY + 65)
+      ..lineTo(size.width * 0.45, lowerInputY);
+
+    canvas.drawPath(
+      feedbackPath,
+      paint,
+    );
+
+    drawText(
+      'R₂',
+      size.width * 0.60,
+      centreY + 68,
+    );
+
+    // --------------------------------------------------------
+    // R1 LABEL
+    // --------------------------------------------------------
+
+    drawText(
+      'R₁',
+      size.width * 0.25,
+      lowerInputY + 5,
+    );
+  }
+
+  @override
+  bool shouldRepaint(
+    covariant OpAmpCircuitPainter oldDelegate,
+  ) {
+    // Redraw the circuit whenever the user switches
+    // between inverting and non-inverting mode.
+    return oldDelegate.isInverting != isInverting;
   }
 }
