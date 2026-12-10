@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fyp_app/screens/q1_journey_screen.dart';
+import 'package:fyp_app/screens/q2_journey_screen.dart';
 import 'package:fyp_app/app_state.dart';
 import 'package:fyp_app/screens/op_amp_simulator_screen.dart';
 
@@ -169,16 +170,16 @@ Widget build(BuildContext context) {
 
         const SizedBox(height: 14),
 
-        _buildJourneyCard(
+       _buildJourneyCard(
           title: 'Q2 Mastery',
           subtitle: 'Transient & Switching Analysis',
           progress: appState.q2Mastery,
 
-          // Q2 will be developed after the interim MVP.
           onTap: () {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('Q2 Learning Journey coming soon.'),
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const Q2JourneyScreen(),
               ),
             );
           },

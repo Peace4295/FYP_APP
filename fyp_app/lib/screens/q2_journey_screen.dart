@@ -1,0 +1,222 @@
+import 'package:flutter/material.dart';
+import 'package:fyp_app/app_state.dart';
+import 'package:fyp_app/screens/rc_transient_simulator_screen.dart';
+
+class Q2JourneyScreen extends StatelessWidget {
+  const Q2JourneyScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        child: ListView( //place widgets vert and allow scrolling
+          padding: const EdgeInsets.all(20),
+          children: [
+            Row(
+              children: [
+                IconButton(
+                  onPressed: () {
+                    Navigator.pop(context); //go back to previous screen
+                  },
+                  icon: const Icon(Icons.arrow_back),
+                ),
+
+                const SizedBox(width: 4),
+
+                const Expanded(
+                  child: Text(
+                    'Q2 Mastery',
+                    style: TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+
+            const SizedBox(height: 4),
+
+            const Text(
+              'Transient & Switching Analysis',
+              style: TextStyle(
+                fontSize: 14,
+                color: Colors.grey,
+              ),
+            ),
+            const SizedBox(height: 16),
+
+            const Text(
+              'Your progress',
+              style: TextStyle(
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+
+            const SizedBox(height: 8),
+
+            LinearProgressIndicator(
+              value: appState.q2Mastery,
+              minHeight: 8,
+            ),
+
+            const SizedBox(height: 6),
+
+            Align(
+              alignment: Alignment.centerRight,
+              child: Text(
+                '${(appState.q2Mastery * 100).round()}%',
+                style: const TextStyle(
+                  fontSize: 12,
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 24),
+
+            const Text(
+              'Learning Journey',
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 22),
+
+            _buildJourneyNode(
+              context: context,
+              title: 'Capacitor & Inductor Basics',
+              subtitle: 'Review energy storage elements',
+              icon: Icons.school_outlined,
+              completed: false,
+            ),
+            _buildConnector(),
+            _buildJourneyNode(
+            context: context,
+            title: 'Initial & Final Conditions',
+            subtitle: 'Understand what happens before and after switching',
+            icon: Icons.swap_horiz,
+            completed: false,
+          ),
+          _buildConnector(),
+
+          // Lesson 3 — Time Constant
+          _buildJourneyNode(
+            context: context,
+            title: 'Time Constant',
+            subtitle: 'Understand how resistance and capacitance affect transient response',
+            icon: Icons.schedule,
+            completed: false,
+          ),
+
+          _buildConnector(),
+
+          // Interactive Simulator
+          _buildJourneyNode(
+            context: context,
+            title: 'RC Transient Simulator',
+            subtitle: 'Explore capacitor charging and discharging',
+            icon: Icons.science_outlined,
+            completed: false,
+
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) =>
+                      const RcTransientSimulatorScreen(),
+                ),
+              );
+            },
+          ),
+
+          _buildConnector(),
+
+          // Past Year Paper Practice
+          _buildJourneyNode(
+            context: context,
+            title: 'Guided PYP',
+            subtitle: 'Practise transient and switching analysis',
+            icon: Icons.description_outlined,
+            completed: false,
+          ),
+
+          _buildConnector(),
+
+          // Final Checkpoint
+          _buildJourneyNode(
+            context: context,
+            title: 'Q2 Checkpoint',
+            subtitle: 'Test your understanding of transient analysis',
+            icon: Icons.emoji_events_outlined,
+            completed: false,
+            locked: true,
+          ),
+                      ],
+                    ),
+                  ),
+                );
+              }
+            }
+           Widget _buildJourneyNode({
+              required BuildContext context,
+              required String title,
+              required String subtitle,
+              required IconData icon,
+              required bool completed,
+              bool locked = false,
+              VoidCallback? onTap,
+            }) {
+              return Card(
+                child: ListTile(
+
+                  // IMPORTANT: Executes the navigation function when tapped.
+                  onTap: locked ? null : onTap,
+
+                  leading: CircleAvatar(
+                    backgroundColor: completed
+                        ? Colors.green.shade100
+                        : locked
+                            ? Colors.grey.shade200
+                            : Theme.of(context).colorScheme.primaryContainer,
+
+                    child: Icon(
+                      completed
+                          ? Icons.check
+                          : locked
+                              ? Icons.lock_outline
+                              : icon,
+                    ),
+                  ),
+
+                  title: Text(
+                    title,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+
+                  subtitle: Text(
+                    locked ? 'Locked' : subtitle,
+                  ),
+
+                  trailing: Icon(
+                    locked
+                        ? Icons.lock_outline
+                        : Icons.chevron_right,
+                  ),
+                ),
+              );
+            }
+            Widget _buildConnector() {
+            return Padding(
+              padding: const EdgeInsets.only(
+                left: 28,
+              ),
+              child: Container(
+                width: 2,
+                height: 28,
+                color: Colors.grey.shade300,
+              ),
+            );
+          }

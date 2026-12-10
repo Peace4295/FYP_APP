@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fyp_app/app_state.dart';
+import 'package:fyp_app/screens/guided_pyp_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -165,7 +166,14 @@ Widget build(BuildContext context) {
                 ),
 
                 // Later this will navigate back into the question.
-                onTap: () {},
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const GuidedPypScreen(),
+                    ),
+                  );
+                },
               ),
             ),
 

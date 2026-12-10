@@ -311,28 +311,28 @@ class _OpAmpSimulatorScreenState extends State<OpAmpSimulatorScreen> {
             const SizedBox(height: 20),
 
             // --------------------------------------------------
-// TRY GUIDED PYP BUTTON
-// --------------------------------------------------
-SizedBox(
-  width: double.infinity,
-  child: FilledButton.icon(
-    onPressed: () {
-      // Open the guided 2025/26 Sem 2 Q1(a) activity.
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (context) => const GuidedPypScreen(),
-        ),
-      );
-    },
+            // TRY GUIDED PYP BUTTON
+            // --------------------------------------------------
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                onPressed: () {
+                  // Open the guided 2025/26 Sem 2 Q1(a) activity.
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const GuidedPypScreen(),
+                    ),
+                  );
+                },
 
-    icon: const Icon(Icons.description_outlined),
+                icon: const Icon(Icons.description_outlined),
 
-    label: const Text('Try Guided PYP'),
-  ),
-),
+                label: const Text('Try Guided PYP'),
+              ),
+            ),
 
-const SizedBox(height: 12),
+            const SizedBox(height: 12),
 
             // --------------------------------------------------
             // RESET BUTTON
@@ -377,14 +377,10 @@ const SizedBox(height: 12),
           children: [
             Text(
               label,
-              style: const TextStyle(
-                fontWeight: FontWeight.bold,
-              ),
+              style: const TextStyle( fontWeight: FontWeight.bold, ),
             ),
 
-            Text(
-              '${value.toStringAsFixed(1)} $unit',
-            ),
+            Text( '${value.toStringAsFixed(1)} $unit', ),
           ],
         ),
 
@@ -419,20 +415,14 @@ const SizedBox(height: 12),
           children: [
             Text(
               title,
-              style: const TextStyle(
-                fontSize: 13,
-                color: Colors.grey,
-              ),
+              style: const TextStyle( fontSize: 13, color: Colors.grey, ),
             ),
 
             const SizedBox(height: 8),
 
             Text(
               value,
-              style: const TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-              ),
+              style: const TextStyle( fontSize: 24, fontWeight: FontWeight.bold, ),
             ),
           ],
         ),
