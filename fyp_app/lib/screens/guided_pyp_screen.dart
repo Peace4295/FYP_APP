@@ -1,11 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:fyp_app/app_state.dart';
+import 'package:fyp_app/models/guided_question.dart';
+import 'package:fyp_app/data/guided_question_bank.dart';
 
 class GuidedPypScreen extends StatefulWidget {
-  const GuidedPypScreen({super.key});
+
+  final GuidedQuestion question;
+
+  const GuidedPypScreen({
+    super.key,
+    this.question = GuidedQuestionBank.q1OpAmp,
+  });
 
   @override
-  State<GuidedPypScreen> createState() => _GuidedPypScreenState();
+  State<GuidedPypScreen> createState() =>
+      _GuidedPypScreenState();
 }
 
 class _GuidedPypScreenState extends State<GuidedPypScreen> {
@@ -66,7 +75,7 @@ class _GuidedPypScreenState extends State<GuidedPypScreen> {
   // ------------------------------------------------------------
 
   void goToNextStep() {
-    if (currentStep < 2) {
+    if (currentStep < widget.question.steps.length - 1) {
       setState(() {
         currentStep++;
 
@@ -146,8 +155,8 @@ class _GuidedPypScreenState extends State<GuidedPypScreen> {
 
             const SizedBox(height: 8),
 
-            const Text(
-              '2025/26 Semester 2 · Q1(a)',
+            Text(
+  '${widget.question.year} Semester ${widget.question.semester} · ${widget.question.questionNumber}',
               style: TextStyle(
                 color: Colors.grey,
                 fontWeight: FontWeight.w600,
@@ -161,7 +170,7 @@ class _GuidedPypScreenState extends State<GuidedPypScreen> {
             // --------------------------------------------------
 
             Text(
-              'Step ${currentStep + 1} of 3',
+              'Step ${currentStep + 1} of ${widget.question.steps.length}',
               style: const TextStyle(
                 fontWeight: FontWeight.bold,
               ),
@@ -176,7 +185,7 @@ class _GuidedPypScreenState extends State<GuidedPypScreen> {
               // Step 1 = 1/3
               // Step 2 = 2/3
               // Step 3 = 3/3
-              value: (currentStep + 1) / 3,
+              value: (currentStep + 1) / widget.question.steps.length,
               minHeight: 8,
             ),
 
@@ -188,87 +197,20 @@ class _GuidedPypScreenState extends State<GuidedPypScreen> {
 
             // We show a different question depending
             // on the current step.
-            if (currentStep == 0)
-              _buildStepOne()
-            else if (currentStep == 1)
-              _buildStepTwo()
-            else
-              _buildStepThree(),
+            _buildQuestionCard(
+              question: widget.question.steps[currentStep].question,
+
+              options: widget.question.steps[currentStep].options,
+
+              correctOption:
+                  widget.question.steps[currentStep].correctOption,
+
+              explanation:
+                  widget.question.steps[currentStep].explanation,
+            ),
           ],
         ),
       ),
-    );
-  }
-
-  // ============================================================
-  // STEP 1
-  // ============================================================
-
-  Widget _buildStepOne() {
-    return _buildQuestionCard(
-      question:
-          'Without doing any calculations, determine whether the circuit is inverting or non-inverting.',
-
-      options: const [
-        'Inverting',
-        'Non-inverting',
-        'Cannot be determined',
-      ],
-
-      // Option index 1 = "Non-inverting"
-      correctOption: 1,
-
-      explanation:
-          'The input signal is connected to the non-inverting (+) terminal. '
-          'The output is fed back to the inverting (-) terminal, creating negative feedback.',
-    );
-  }
-
-  // ============================================================
-  // STEP 2
-  // ============================================================
-
-  Widget _buildStepTwo() {
-    return _buildQuestionCard(
-      question:
-          'Which voltage gain expression applies to this ideal non-inverting amplifier?',
-
-      options: const [
-        'Av = -R₂ / R₁',
-        'Av = 1 + R₂ / R₁',
-        'Av = R₁ / R₂',
-      ],
-
-      // Option index 1 is correct again.
-      correctOption: 1,
-
-      explanation:
-          'For an ideal non-inverting amplifier, the closed-loop voltage gain is:\n\n'
-          'Av = 1 + R₂ / R₁',
-    );
-  }
-
-  // ============================================================
-  // STEP 3
-  // ============================================================
-
-  Widget _buildStepThree() {
-    return _buildQuestionCard(
-      question:
-          'For an ideal op-amp, what is the equivalent input resistance Rin?',
-
-      options: const [
-        'Rin = R₁',
-        'Rin = R₁ + R₂',
-        'Rin → ∞',
-      ],
-
-      // Option index 2 = infinite input resistance.
-      correctOption: 2,
-
-      explanation:
-          'An ideal op-amp draws zero current at its input.\n\n'
-          'Since Rin = Vin / Iin and Iin = 0, the equivalent input resistance approaches infinity.',
     );
   }
 
@@ -458,13 +400,13 @@ class _GuidedPypScreenState extends State<GuidedPypScreen> {
                 onPressed: goToNextStep,
 
                 icon: Icon(
-                  currentStep == 2
+                  currentStep == widget.question.steps.length - 1
                       ? Icons.check
                       : Icons.arrow_forward,
                 ),
 
                 label: Text(
-                  currentStep == 2
+                  currentStep == widget.question.steps.length - 1
                       ? 'Complete Guided PYP'
                       : 'Next Step',
                 ),
