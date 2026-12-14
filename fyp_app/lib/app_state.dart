@@ -31,36 +31,68 @@ class AppState extends ChangeNotifier {
 
   bool dailyGoalCompleted = false;
 
-  // Prevents the same guided PYP from awarding XP repeatedly
-  // during the same app session.
-  bool guidedPypCompleted = false;
+ // Stores the IDs of all completed guided PYPs.
+final Set<String> completedQuestionIds = {};
 
-  // ------------------------------------------------------------
-  // COMPLETE GUIDED PYP
-  // ------------------------------------------------------------
-  void completeGuidedPyp() {
-    // If already completed, don't give rewards again.
-    if (guidedPypCompleted) {
-      return;
-    }
+// Check whether a particular question has been completed.
+bool isQuestionCompleted(String questionId) {
+  return completedQuestionIds.contains(questionId);
+}
 
-    guidedPypCompleted = true;
+// Maintains compatibility with the existing Progress screen.
+bool get guidedPypCompleted {
+  return isQuestionCompleted('2526_s2_q1a');
+}
 
-    // Increase Q1 Mastery by 10%.
-    //
-    // clamp prevents mastery from going above 100%.
-    q1Mastery = (q1Mastery + 0.10).clamp(0.0, 1.0).toDouble();
+// ------------------------------------------------------------
+// COMPLETE GUIDED PYP
+// ------------------------------------------------------------
 
-    // Reward XP.
-    xp += 20;
+void completeGuidedPyp({
+  required String questionId,
+  required int masteryGroup,
+}) {
 
-    // Completing a meaningful learning activity
-    // satisfies today's goal.
-    dailyGoalCompleted = true;
-
-    // Tell Flutter that the values changed.
-    notifyListeners();
+  // Prevent invalid mastery groups.
+  if (masteryGroup < 1 || masteryGroup > 3) {
+    return;
   }
+
+  // Prevent the same question from awarding XP twice.
+  if (isQuestionCompleted(questionId)) {
+    return;
+  }
+
+  // Record the completed question.
+  completedQuestionIds.add(questionId);
+
+  // Update the relevant mastery group.
+  switch (masteryGroup) {
+    case 1:
+      q1Mastery = (q1Mastery + 0.10)
+          .clamp(0.0, 1.0).toDouble();
+      break;
+
+    case 2:
+      q2Mastery = (q2Mastery + 0.10)
+          .clamp(0.0, 1.0).toDouble();
+      break;
+
+    case 3:
+      q3Mastery = (q3Mastery + 0.10)
+          .clamp(0.0, 1.0).toDouble();
+      break;
+  }
+
+  // Reward the student.
+  xp += 20;
+
+  // Complete today's learning goal.
+  dailyGoalCompleted = true;
+
+  // Notify all screens listening to appState.
+  notifyListeners();
+}
 }
 
 /// ------------------------------------------------------------

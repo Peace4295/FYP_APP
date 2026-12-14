@@ -68,6 +68,20 @@ class GuidedQuestionBank {
             'An ideal op-amp draws zero current at its input.\n\n'
             'Since Rin = Vin / Iin and Iin = 0, the equivalent input resistance approaches infinity.',
       ),
+      // TEMPORARY — testing numerical input
+QuestionStep.numerical(
+  question: 'Given R₁ = 2 kΩ and R₂ = 8 kΩ, '
+      'calculate the voltage gain of an ideal '
+      'non-inverting amplifier.',
+
+  numericAnswer: 5.0,
+  tolerance: 0.01,
+  unit: 'V/V',
+
+  explanation:
+      'Av = 1 + R₂/R₁\n\n'
+      'Av = 1 + 8/2 = 5',
+),
     ],
   );
 

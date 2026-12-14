@@ -33,6 +33,7 @@ class _GuidedPypScreenState extends State<GuidedPypScreen> {
   //
   // null means no answer has been selected yet.
   int? selectedOption;
+  String numericalInput = '';
 
   // Keeps track of whether the student has checked their answer.
   bool answerChecked = false;
@@ -44,31 +45,51 @@ class _GuidedPypScreenState extends State<GuidedPypScreen> {
   // CHECK ANSWER
   // ------------------------------------------------------------
 
-  void checkAnswer(int correctOption) {
-    // Prevent checking if nothing has been selected.
-    if (selectedOption == null) {
+  void checkAnswer(QuestionStep step) {
+
+  if (step.isNumerical) {
+
+    // Convert the student's text into a number.
+    final enteredValue =
+        double.tryParse(numericalInput.trim());
+
+    // Reject invalid numerical inputs.
+    if (enteredValue == null || !enteredValue.isFinite) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Please select an answer first.'),
+          content: Text('Please enter a valid number.'),
         ),
       );
-
       return;
     }
 
     setState(() {
       answerChecked = true;
 
-      // Example:
-      //
-      // selectedOption = 1
-      // correctOption = 1
-      //
-      // therefore:
-      // isCorrect = true
-      isCorrect = selectedOption == correctOption;
+      // Check whether the answer is within tolerance.
+      isCorrect =
+          (enteredValue - step.numericAnswer!).abs()
+              <= step.tolerance;
+    });
+
+  } else {
+
+    // Existing MCQ answer checking.
+    if (selectedOption == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Please select an answer first.'),
+        ),
+      );
+      return;
+    }
+
+    setState(() {
+      answerChecked = true;
+      isCorrect = selectedOption == step.correctOption;
     });
   }
+}
 
   // ------------------------------------------------------------
   // MOVE TO NEXT STEP
@@ -94,31 +115,47 @@ class _GuidedPypScreenState extends State<GuidedPypScreen> {
   // COMPLETION POPUP
   // ------------------------------------------------------------
 
-  void _showCompletionDialog() {
-    // Update the shared progress data.
-    appState.completeGuidedPyp();
-    showDialog(
-      context: context,
-      builder: (context) {
-        return AlertDialog(
-          title: const Text('Guided PYP Complete! 🎉'),
-          content: const Text( 'You completed 2025/26 Semester 2 Q1(a).\n\n' '+20 XP earned!\n' 'Q1 Mastery increased.\n' 'Today\'s goal completed.', ),
-          actions: [
-            TextButton(
-              onPressed: () {
-                // Close the popup.
-                Navigator.pop(context);
+ void _showCompletionDialog() {
 
-                // Return to the Q1 Journey.
-                Navigator.pop(context);
-              },
-              child: const Text('Back to Journey'),
-            ),
-          ],
-        );
-      },
-    );
-  }
+  // Record XP before completing the activity.
+  final previousXp = appState.xp;
+
+  // Update shared progress data.
+ appState.completeGuidedPyp(
+  questionId: widget.question.id,
+  masteryGroup: widget.question.masteryGroup,
+);
+
+  // Calculate how much XP was actually earned.
+  final earnedXp = appState.xp - previousXp;
+
+  showDialog(
+    context: context,
+    builder: (context) {
+      return AlertDialog(
+        title: const Text('Guided PYP Complete! 🎉'),
+
+        content: Text(
+          'You completed ${widget.question.year} '
+          'Semester ${widget.question.semester} '
+          '${widget.question.questionNumber}.\n\n'
+          '+$earnedXp XP earned!\n'
+          'Activity completed.',
+        ),
+
+        actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.pop(context);
+              Navigator.pop(this.context);
+            },
+            child: const Text('Done'),
+          ),
+        ],
+      );
+    },
+  );
+}
 
   @override
   Widget build(BuildContext context) {
@@ -198,15 +235,7 @@ class _GuidedPypScreenState extends State<GuidedPypScreen> {
             // We show a different question depending
             // on the current step.
             _buildQuestionCard(
-              question: widget.question.steps[currentStep].question,
-
-              options: widget.question.steps[currentStep].options,
-
-              correctOption:
-                  widget.question.steps[currentStep].correctOption,
-
-              explanation:
-                  widget.question.steps[currentStep].explanation,
+              step: widget.question.steps[currentStep],
             ),
           ],
         ),
@@ -219,11 +248,12 @@ class _GuidedPypScreenState extends State<GuidedPypScreen> {
   // ============================================================
 
   Widget _buildQuestionCard({
-    required String question,
-    required List<String> options,
-    required int correctOption,
-    required String explanation,
-  }) {
+  required QuestionStep step,
+}) {
+
+  final question = step.question;
+  final options = step.options;
+  final explanation = step.explanation;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -252,6 +282,29 @@ class _GuidedPypScreenState extends State<GuidedPypScreen> {
 
         // List.generate lets us create one widget
         // for every answer inside the options list.
+        // Display a numerical input box if required.
+        if (step.isNumerical)
+          TextFormField(
+            key: ValueKey(currentStep),
+
+            keyboardType: const TextInputType.numberWithOptions(
+              decimal: true,
+              signed: true,
+            ),
+
+            readOnly: answerChecked,
+
+            decoration: InputDecoration(
+              labelText: 'Enter your answer',
+              suffixText: step.unit,
+              border: const OutlineInputBorder(),
+            ),
+
+            onChanged: (value) {
+              numericalInput = value;
+            },
+          )
+        else
         ...List.generate(
           options.length,
           (index) {
@@ -321,7 +374,7 @@ class _GuidedPypScreenState extends State<GuidedPypScreen> {
             width: double.infinity,
             child: FilledButton(
               onPressed: () {
-                checkAnswer(correctOption);
+                checkAnswer(step);
               },
 
               child: const Text('Check Answer'),
@@ -422,6 +475,7 @@ class _GuidedPypScreenState extends State<GuidedPypScreen> {
                 onPressed: () {
                   setState(() {
                     selectedOption = null;
+                    numericalInput = '';
                     answerChecked = false;
                     isCorrect = false;
                   });
