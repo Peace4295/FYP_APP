@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fyp_app/screens/guided_pyp_screen.dart';
+import 'package:fyp_app/data/guided_question_bank.dart';
 
 class PypDrillScreen extends StatefulWidget {
   const PypDrillScreen({super.key});
@@ -172,10 +173,17 @@ class _PypDrillScreenState extends State<PypDrillScreen> {
     // is fully implemented.
     //
     // Everything else is shown as "Coming soon".
-    final bool isAvailable =
-        selectedYear == 2 &&
-        semesterNumber == 2 &&
-        questionNumber == 1;
+    // Find questions matching the selected year,
+    // semester and question number.
+    final matchingQuestions =
+        GuidedQuestionBank.allQuestions.where((question) {
+      return question.year == years[selectedYear] &&
+          question.semester == semesterNumber &&
+          question.masteryGroup == questionNumber;
+    }).toList();
+
+    // Available if at least one matching question exists.
+    final bool isAvailable = matchingQuestions.isNotEmpty;
 
     return Card(
       child: ListTile(
@@ -212,8 +220,9 @@ class _PypDrillScreenState extends State<PypDrillScreen> {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) =>
-                        const GuidedPypScreen(),
+                    builder: (context) => GuidedPypScreen(
+                    question: matchingQuestions.first,
+                  ),
                   ),
                 );
               }

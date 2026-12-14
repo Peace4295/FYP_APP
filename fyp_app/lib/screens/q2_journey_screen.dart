@@ -8,8 +8,10 @@ class Q2JourneyScreen extends StatelessWidget {
   const Q2JourneyScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
+ Widget build(BuildContext context) {
+  return AnimatedBuilder(
+    animation: appState,
+    builder: (context, child) => Scaffold(
       body: SafeArea(
         child: ListView( //place widgets vert and allow scrolling
           padding: const EdgeInsets.all(20),
@@ -168,9 +170,10 @@ class Q2JourneyScreen extends StatelessWidget {
             completed: false,
             locked: true,
           ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
+                  ),  
                 );
               }
             }
