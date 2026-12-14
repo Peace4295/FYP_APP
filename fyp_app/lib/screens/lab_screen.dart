@@ -3,6 +3,7 @@ import 'package:fyp_app/screens/q1_journey_screen.dart';
 import 'package:fyp_app/screens/q2_journey_screen.dart';
 import 'package:fyp_app/app_state.dart';
 import 'package:fyp_app/screens/op_amp_simulator_screen.dart';
+import 'package:fyp_app/screens/rc_transient_simulator_screen.dart';
 
 class CircuitLabScreen extends StatefulWidget {
   const CircuitLabScreen({super.key});
@@ -309,6 +310,15 @@ Widget build(BuildContext context) {
           subtitle: 'Explore inverting and non-inverting amplifiers',
           icon: Icons.change_history,
           available: true,
+
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const OpAmpSimulatorScreen(),
+              ),
+            );
+          },
         ),
 
         const SizedBox(height: 12),
@@ -326,7 +336,16 @@ Widget build(BuildContext context) {
           title: 'RC Transient',
           subtitle: 'Explore capacitor charging and discharging',
           icon: Icons.timeline,
-          available: false,
+          available: true,
+
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const RcTransientSimulatorScreen(),
+              ),
+            );
+          },
         ),
       ],
     );
@@ -340,6 +359,7 @@ Widget build(BuildContext context) {
     required String subtitle,
     required IconData icon,
     required bool available,
+    VoidCallback? onTap,
   }) {
     return Card(
       child: ListTile(
@@ -368,16 +388,7 @@ Widget build(BuildContext context) {
         // Only allow tapping if the simulator is available.
         //
         // null means the ListTile is disabled.
-       onTap: available
-        ? () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => const OpAmpSimulatorScreen(),
-              ),
-            );
-          }
-        : null,
+       onTap: available ? onTap : null,
       ),
     );
   }
