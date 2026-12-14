@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:fyp_app/app_state.dart';
 import 'package:fyp_app/screens/rc_transient_simulator_screen.dart';
+import 'package:fyp_app/screens/guided_pyp_screen.dart';
+import 'package:fyp_app/data/guided_question_bank.dart';
 
 class Q2JourneyScreen extends StatelessWidget {
   const Q2JourneyScreen({super.key});
@@ -136,9 +138,23 @@ class Q2JourneyScreen extends StatelessWidget {
           _buildJourneyNode(
             context: context,
             title: 'Guided PYP',
-            subtitle: 'Practise transient and switching analysis',
+            subtitle: '2025/26 Semester 2 — Q2(a)',
             icon: Icons.description_outlined,
-            completed: false,
+
+            completed: appState.isQuestionCompleted(
+              GuidedQuestionBank.q2Rc.id,
+            ),
+
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const GuidedPypScreen(
+                    question: GuidedQuestionBank.q2Rc,
+                  ),
+                ),
+              );
+            },
           ),
 
           _buildConnector(),
