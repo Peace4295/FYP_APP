@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fyp_app/app_state.dart';
+import 'package:fyp_app/data/guided_question_bank.dart';
 
 class ProgressScreen extends StatelessWidget {
   const ProgressScreen({super.key});
@@ -10,10 +11,25 @@ class ProgressScreen extends StatelessWidget {
     ///
     /// Whenever appState calls notifyListeners(),
     /// this builder runs again and the screen updates.
-    return AnimatedBuilder(
-      animation: appState,
-      builder: (context, child) {
-        return Scaffold(
+          return AnimatedBuilder(
+            animation: appState,
+            builder: (context, child) {
+
+          // Create a lookup table using question IDs.
+          final questionLookup = {
+            for (final question in GuidedQuestionBank.allQuestions)
+              question.id: question,
+          };
+
+          // Retrieve completed questions, newest first.
+          final completedQuestions = appState.completedQuestionIds
+              .toList()
+              .reversed
+              .map((id) => questionLookup[id])
+              .nonNulls
+              .toList();
+
+          return Scaffold(
           body: SafeArea(
             child: ListView(
               padding: const EdgeInsets.all(20),
@@ -158,28 +174,35 @@ class ProgressScreen extends StatelessWidget {
 
                 const SizedBox(height: 12),
 
-                if (appState.guidedPypCompleted)
-                  const Card(
-                    child: ListTile(
-                      leading: Icon(
-                        Icons.check_circle_outline,
-                        color: Colors.green,
-                      ),
-                      title: Text(
-                        '2025/26 Sem 2 · Q1(a)',
-                      ),
-                      subtitle: Text(
-                        'Guided PYP completed · +20 XP',
-                      ),
-                    ),
-                  )
-                else
-                  const Text(
-                    'No activities completed yet.',
-                    style: TextStyle(
-                      color: Colors.grey,
-                    ),
+                // Display all completed guided questions.
+            if (completedQuestions.isEmpty)
+              const Text(
+                'No activities completed yet.',
+                style: TextStyle(
+                  color: Colors.grey,
+                ),
+              )
+            else
+            ...completedQuestions.map((question) {
+              return Card(
+                child: ListTile(
+                  leading: const Icon(
+                    Icons.check_circle_outline,
+                    color: Colors.green,
                   ),
+
+                  title: Text(
+                    '${question.year} Sem ${question.semester}'
+                    ' · ${question.questionNumber}',
+                  ),
+
+                  subtitle: Text(
+                    '${question.topic}\n'
+                    'Guided PYP completed · +20 XP',
+                  ),
+                ),
+              );
+            }),
               ],
             ),
           ),
