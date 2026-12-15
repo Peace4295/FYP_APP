@@ -112,22 +112,47 @@ class Q2JourneyScreen extends StatelessWidget {
             _buildJourneyNode(
             context: context,
             title: 'Initial & Final Conditions',
-            subtitle: 'Understand what happens before and after switching',
+            subtitle: 'Understand behaviour before and after switching',
             icon: Icons.swap_horiz,
-            completed: false,
+
+            completed: appState.isLessonCompleted(
+              TheoryLessonBank.initialFinalConditions.id,
+            ),
+
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const TheoryLessonScreen(
+                    lesson: TheoryLessonBank.initialFinalConditions,
+                  ),
+                ),
+              );
+            },
           ),
-          _buildConnector(),
 
           // Lesson 3 — Time Constant
           _buildJourneyNode(
             context: context,
             title: 'Time Constant',
-            subtitle: 'Understand how resistance and capacitance affect transient response',
+            subtitle: 'Understand how τ affects transient response',
             icon: Icons.schedule,
-            completed: false,
-          ),
 
-          _buildConnector(),
+            completed: appState.isLessonCompleted(
+              TheoryLessonBank.timeConstant.id,
+            ),
+
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const TheoryLessonScreen(
+                    lesson: TheoryLessonBank.timeConstant,
+                  ),
+                ),
+              );
+            },
+          ),
 
           // Interactive Simulator
           _buildJourneyNode(

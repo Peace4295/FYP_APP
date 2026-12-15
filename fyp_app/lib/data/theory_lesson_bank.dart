@@ -51,8 +51,118 @@ class TheoryLessonBank {
     ],
   );
 
+  // Q2 Lesson 2 — Initial & Final Conditions
+    static const TheoryLesson initialFinalConditions =
+        TheoryLesson(
+
+      id: 'q2_initial_final_conditions',
+      title: 'Initial & Final Conditions',
+      description: 'Understand circuit behaviour during switching.',
+      masteryGroup: 2,
+
+      sections: [
+        LessonSection(
+          heading: 'Before switching: t = 0⁻',
+          content:
+          'Determine the circuit conditions immediately '
+          'before the switch changes position.\n\n'
+          'If the circuit has reached DC steady state, '
+          'replace capacitors with open circuits and '
+          'inductors with short circuits.',
+        ),
+
+        LessonSection(
+          heading: 'Immediately after switching: t = 0⁺',
+          content:
+              'Under normal switching conditions, capacitor '
+              'voltage and inductor current cannot change '
+              'instantaneously.',
+          formula: 'vC(0⁺) = vC(0⁻)\n'
+              'iL(0⁺) = iL(0⁻)',
+        ),
+
+        LessonSection(
+          heading: 'Final conditions: t → ∞',
+          content:
+              'Analyse the circuit after switching when '
+              'it reaches a new DC steady state.\n\n'
+              'The capacitor behaves as an open circuit, '
+              'while the inductor behaves as a short circuit.',
+        ),
+
+    LessonSection(
+      heading: 'General first-order response',
+      content:
+          'Once the initial value, final value and time '
+          'constant are known, the response of a stable '
+          'first-order circuit can be determined.',
+      formula:
+          'x(t) = x(∞) + [x(0⁺) − x(∞)]e^(−t/τ)',
+    ),
+  ],
+);
+// Q2 Lesson 3 — Time Constant
+static const TheoryLesson timeConstant = TheoryLesson(
+
+  id: 'q2_time_constant',
+  title: 'Time Constant',
+  description: 'Understand the speed of transient responses.',
+  masteryGroup: 2,
+
+  sections: [
+    LessonSection(
+      heading: 'What is a time constant?',
+      content:
+          'The time constant, represented by τ, '
+          'determines how quickly a first-order circuit '
+          'approaches its final steady-state value.\n\n'
+          'A larger time constant means a slower response.',
+    ),
+
+    LessonSection(
+      heading: 'RC circuit time constant',
+      content:
+          'For a first-order RC circuit, use the equivalent '
+          'resistance seen by the capacitor.\n\n'
+          'Resistance must be in ohms and capacitance '
+          'must be in farads.',
+      formula: 'τ = Req × C',
+    ),
+
+    LessonSection(
+      heading: 'RL circuit time constant',
+      content:
+          'For a first-order RL circuit, use the equivalent '
+          'resistance seen by the inductor.',
+      formula: 'τ = L / Req',
+    ),
+
+    LessonSection(
+      heading: 'Understanding one time constant',
+      content:
+          'After one time constant, a first-order response '
+          'has completed approximately 63.2% of its total '
+          'change towards the final value.\n\n'
+          'The remaining difference is approximately 36.8%.',
+    ),
+
+    LessonSection(
+      heading: 'When is a transient practically complete?',
+      content:
+          'After approximately five time constants, '
+          'a stable first-order response has completed '
+          '99.3% of its total change.\n\n'
+          'This is commonly treated as reaching '
+          'steady state for practical purposes.',
+      formula: 'Settling time ≈ 5τ',
+    ),
+  ],
+);
+
   // List of available theory lessons.
   static const List<TheoryLesson> allLessons = [
     energyStorageBasics,
+    initialFinalConditions,
+    timeConstant,
   ];
 }
