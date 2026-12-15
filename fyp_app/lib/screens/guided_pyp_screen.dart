@@ -257,7 +257,23 @@ void initState() {
             // --------------------------------------------------
             // QUESTION CONTENT
             // --------------------------------------------------
+            // Display the circuit diagram if one exists.
+            if (widget.question.circuitImage != null) ...[
+              Card(
+                color: Colors.white,
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Image.asset(
+                    widget.question.circuitImage!,
+                    width: double.infinity,
+                    height: 180,
+                    fit: BoxFit.contain,
+                  ),
+                ),
+              ),
 
+              const SizedBox(height: 20),
+            ],
             // We show a different question depending
             // on the current step.
             _buildQuestionCard(

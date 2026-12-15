@@ -45,6 +45,7 @@ class GuidedQuestion {
   final String questionNumber;
   final String topic;
   final int masteryGroup;
+  final String? circuitImage;
 
   final List<QuestionStep> steps;
 
@@ -55,6 +56,7 @@ class GuidedQuestion {
     required this.questionNumber,
     required this.topic,
     required this.masteryGroup,
+    this.circuitImage,
     required this.steps,
   });
 }

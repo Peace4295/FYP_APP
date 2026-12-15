@@ -12,6 +12,7 @@ class GuidedQuestionBank {
     questionNumber: 'Q1(a)',
     topic: 'Op-Amp',
     masteryGroup: 1,
+    circuitImage: 'assets/circuits/q1_op_amp.png',
 
     steps: [
 
@@ -80,6 +81,7 @@ static const GuidedQuestion q2Rc = GuidedQuestion(
   questionNumber: 'Q2(a)',
   topic: 'RC Transient Analysis',
   masteryGroup: 2,
+  circuitImage: 'assets/circuits/q2_rc.png',
 
   steps: [
 
