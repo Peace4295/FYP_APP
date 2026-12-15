@@ -33,6 +33,33 @@ class AppState extends ChangeNotifier {
 
  // Stores the IDs of all completed guided PYPs.
 final Set<String> completedQuestionIds = {};
+// Stores the IDs of completed theory lessons.
+final Set<String> completedLessonIds = {};
+
+// Check whether a particular lesson is completed.
+bool isLessonCompleted(String lessonId) {
+  return completedLessonIds.contains(lessonId);
+}
+
+// Record theory lesson completion.
+void completeLesson(String lessonId) {
+
+  // Prevent the same lesson from awarding XP twice.
+  if (isLessonCompleted(lessonId)) {
+    return;
+  }
+
+  completedLessonIds.add(lessonId);
+
+  // Reward the student.
+  xp += 10;
+
+  // Complete today's learning goal.
+  dailyGoalCompleted = true;
+
+  // Update all listening screens.
+  notifyListeners();
+}
 
 // Stores the current step of unfinished questions.
 final Map<String, int> _inProgressSteps = {};

@@ -3,6 +3,8 @@ import 'package:fyp_app/app_state.dart';
 import 'package:fyp_app/screens/rc_transient_simulator_screen.dart';
 import 'package:fyp_app/screens/guided_pyp_screen.dart';
 import 'package:fyp_app/data/guided_question_bank.dart';
+import 'package:fyp_app/screens/theory_lesson_screen.dart';
+import 'package:fyp_app/data/theory_lesson_bank.dart';
 
 class Q2JourneyScreen extends StatelessWidget {
   const Q2JourneyScreen({super.key});
@@ -92,9 +94,21 @@ class Q2JourneyScreen extends StatelessWidget {
               title: 'Capacitor & Inductor Basics',
               subtitle: 'Review energy storage elements',
               icon: Icons.school_outlined,
-              completed: false,
+              completed: appState.isLessonCompleted(
+              TheoryLessonBank.energyStorageBasics.id,
             ),
-            _buildConnector(),
+
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const TheoryLessonScreen(
+                      lesson: TheoryLessonBank.energyStorageBasics,
+                    ),
+                  ),
+                );
+              },
+            ),
             _buildJourneyNode(
             context: context,
             title: 'Initial & Final Conditions',
