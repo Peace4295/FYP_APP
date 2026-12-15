@@ -34,6 +34,35 @@ class AppState extends ChangeNotifier {
  // Stores the IDs of all completed guided PYPs.
 final Set<String> completedQuestionIds = {};
 
+// Stores the current step of unfinished questions.
+final Map<String, int> _inProgressSteps = {};
+
+// Retrieve the most recently accessed unfinished question.
+String? get resumeQuestionId {
+  if (_inProgressSteps.isEmpty) {
+    return null;
+  }
+
+  return _inProgressSteps.keys.last;
+}
+
+// Retrieve the saved step for a question.
+int savedStepFor(String questionId) {
+  return _inProgressSteps[questionId] ?? 0;
+}
+
+// Save the student's current progress.
+void saveQuestionStep(String questionId, int step) {
+  if (isQuestionCompleted(questionId)) {
+    return;
+  }
+
+  _inProgressSteps.remove(questionId);
+  _inProgressSteps[questionId] = step;
+
+  notifyListeners();
+}
+
 // Check whether a particular question has been completed.
 bool isQuestionCompleted(String questionId) {
   return completedQuestionIds.contains(questionId);
@@ -65,6 +94,7 @@ void completeGuidedPyp({
 
   // Record the completed question.
   completedQuestionIds.add(questionId);
+  _inProgressSteps.remove(questionId);
 
   // Update the relevant mastery group.
   switch (masteryGroup) {

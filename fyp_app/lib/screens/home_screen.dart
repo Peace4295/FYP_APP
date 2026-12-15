@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:fyp_app/app_state.dart';
 import 'package:fyp_app/screens/guided_pyp_screen.dart';
+import 'package:fyp_app/data/guided_question_bank.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -14,21 +15,32 @@ Widget build(BuildContext context) {
     animation: appState,
 
     builder: (context, child) {
-      return Scaffold(
+
+  final unfinishedQuestions =
+      GuidedQuestionBank.allQuestions.where((question) {
+    return !appState.isQuestionCompleted(question.id);
+  }).toList();
+
+  final resumeMatches = unfinishedQuestions.where((question) {
+    return question.id == appState.resumeQuestionId;
+  }).toList();
+
+  final nextQuestion = resumeMatches.isNotEmpty
+      ? resumeMatches.first
+      : unfinishedQuestions.isNotEmpty
+          ? unfinishedQuestions.first
+          : null;
+
+  return Scaffold(
       // SafeArea prevents content from going underneath
       // the phone notch / status bar.
       body: SafeArea(
         child: ListView(
-          // Gives the whole page spacing from the screen edges.
           padding: const EdgeInsets.all(20),
           children: [
 
-            // --------------------------------------------------
-            // 1. GREETING + PROFILE ICON
-            // --------------------------------------------------
             Row(
-              // Pushes the greeting to the left
-              // and profile icon to the right.
+              // greeting to the left, profile icon to the right
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 const Column(
@@ -65,9 +77,7 @@ Widget build(BuildContext context) {
 
             const SizedBox(height: 20),
 
-            // --------------------------------------------------
             // 2. STREAK + XP
-            // --------------------------------------------------
             Row(
               children: [
                 Expanded(
@@ -129,19 +139,20 @@ Widget build(BuildContext context) {
 
             const SizedBox(height: 24),
 
-            // --------------------------------------------------
-            // 3. CONTINUE WHERE YOU LEFT OFF
-            // --------------------------------------------------
-            const Text(
-              'Continue where you left off',
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
-              ),
+            Text(
+            resumeMatches.isNotEmpty
+                ? 'Continue where you left off'
+                : 'Next practice',
+
+            style: const TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
             ),
+          ),
 
-            const SizedBox(height: 8),
+          const SizedBox(height: 8),
 
+          if (nextQuestion != null)
             Card(
               child: ListTile(
                 leading: const Icon(
@@ -149,36 +160,50 @@ Widget build(BuildContext context) {
                   size: 32,
                 ),
 
-                title: const Text(
-                  '2025/26 Sem 2 - Q1(a)',
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
+                title: Text(
+                  '${nextQuestion.year} Sem '
+                  '${nextQuestion.semester} - '
+                  '${nextQuestion.questionNumber}',
 
-                subtitle: const Text(
-                  'Step 2 of 3\nGuided PYP · Op-Amp',
-                ),
-
-                trailing: const Icon(
-                  Icons.arrow_forward_ios,
-                  size: 16,
-                ),
-
-                // Later this will navigate back into the question.
-                onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const GuidedPypScreen(),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
                     ),
-                  );
-                },
+                  ),
+
+                  subtitle: Text(
+                    'Step ${appState.savedStepFor(nextQuestion.id) + 1}'
+                    ' of ${nextQuestion.steps.length}\n'
+                    'Guided PYP · ${nextQuestion.topic}',
+                  ),
+
+                  trailing: const Icon(
+                    Icons.arrow_forward_ios,
+                    size: 16,
+                  ),
+
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => GuidedPypScreen(
+                          question: nextQuestion,
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              )
+            else
+              const Card(
+                child: ListTile(
+                  leading: Icon(
+                    Icons.check_circle_outline,
+                    color: Colors.green,
+                  ),
+                  title: Text('All available PYPs completed!'),
+                  subtitle: Text('Great work. Keep practising!'),
+                ),
               ),
-            ),
-
-            const SizedBox(height: 24),
-
             // --------------------------------------------------
             // 4. TODAY'S GOAL
             // --------------------------------------------------

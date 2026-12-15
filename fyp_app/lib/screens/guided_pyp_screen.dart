@@ -40,6 +40,25 @@ class _GuidedPypScreenState extends State<GuidedPypScreen> {
 
   // Whether the current answer is correct.
   bool isCorrect = false;
+  @override
+void initState() {
+  super.initState();
+
+  // Retrieve previously saved progress.
+  currentStep = appState.savedStepFor(widget.question.id)
+      .clamp(0, widget.question.steps.length - 1)
+      .toInt();
+
+  // Record the question after the screen is built.
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (!mounted) return;
+
+    appState.saveQuestionStep(
+      widget.question.id,
+      currentStep,
+    );
+  });
+}
 
   // ------------------------------------------------------------
   // CHECK ANSWER
@@ -96,20 +115,27 @@ class _GuidedPypScreenState extends State<GuidedPypScreen> {
   // ------------------------------------------------------------
 
   void goToNextStep() {
-    if (currentStep < widget.question.steps.length - 1) {
-      setState(() {
-        currentStep++;
+  if (currentStep < widget.question.steps.length - 1) {
 
-        // Reset the answer state for the next question.
-        selectedOption = null;
-        answerChecked = false;
-        isCorrect = false;
-      });
-    } else {
-      // We have completed all 3 guided steps.
-      _showCompletionDialog();
-    }
+    setState(() {
+      currentStep++;
+
+      selectedOption = null;
+      numericalInput = '';
+      answerChecked = false;
+      isCorrect = false;
+    });
+
+    // Save progress to shared appState.
+    appState.saveQuestionStep(
+      widget.question.id,
+      currentStep,
+    );
+
+  } else {
+    _showCompletionDialog();
   }
+}
 
   // ------------------------------------------------------------
   // COMPLETION POPUP
@@ -475,7 +501,6 @@ class _GuidedPypScreenState extends State<GuidedPypScreen> {
                 onPressed: () {
                   setState(() {
                     selectedOption = null;
-                    numericalInput = '';
                     answerChecked = false;
                     isCorrect = false;
                   });
