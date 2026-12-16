@@ -115,9 +115,8 @@ class Q2JourneyScreen extends StatelessWidget {
             subtitle: 'Understand behaviour before and after switching',
             icon: Icons.swap_horiz,
 
-            completed: appState.isLessonCompleted(
-              TheoryLessonBank.initialFinalConditions.id,
-            ),
+            completed: appState.isLessonCompleted( TheoryLessonBank.initialFinalConditions.id, ),
+            locked: !appState.isLessonCompleted( TheoryLessonBank.energyStorageBasics.id, ),
 
             onTap: () {
               Navigator.push(
@@ -138,9 +137,8 @@ class Q2JourneyScreen extends StatelessWidget {
             subtitle: 'Understand how τ affects transient response',
             icon: Icons.schedule,
 
-            completed: appState.isLessonCompleted(
-              TheoryLessonBank.timeConstant.id,
-            ),
+            completed: appState.isLessonCompleted( TheoryLessonBank.timeConstant.id, ),
+            locked: !appState.isLessonCompleted( TheoryLessonBank.initialFinalConditions.id, ),
 
             onTap: () {
               Navigator.push(

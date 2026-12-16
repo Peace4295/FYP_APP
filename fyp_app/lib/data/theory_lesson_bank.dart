@@ -159,10 +159,111 @@ static const TheoryLesson timeConstant = TheoryLesson(
   ],
 );
 
+// Q1 Lesson 1 — Op-Amp Basics
+static const TheoryLesson opAmpBasics = TheoryLesson(
+  id: 'q1_op_amp_basics',
+  title: 'Op-Amp Basics',
+  description: 'Understand ideal operational amplifiers.',
+  masteryGroup: 1,
+
+  sections: [
+    LessonSection(
+      heading: 'What is an operational amplifier?',
+      content:
+          'An operational amplifier, or op-amp, '
+          'amplifies the voltage difference between '
+          'its two input terminals.\n\n'
+          'The positive terminal is non-inverting, '
+          'while the negative terminal is inverting.',
+      formula: 'Vout = A(V+ − V−)',
+    ),
+
+    LessonSection(
+      heading: 'Ideal op-amp assumptions',
+      content:
+          'An ideal op-amp has infinite open-loop gain, '
+          'infinite input resistance and zero output resistance.\n\n'
+          'No current flows into either input terminal.',
+      formula: 'i+ = i− = 0',
+    ),
+
+    LessonSection(
+      heading: 'Negative feedback',
+      content:
+          'Negative feedback occurs when part of the '
+          'output signal is fed back to the inverting terminal.\n\n'
+          'It allows the amplifier to achieve a controlled '
+          'closed-loop voltage gain.',
+    ),
+
+    LessonSection(
+      heading: 'Virtual short',
+      content:
+          'For an ideal op-amp operating in its linear '
+          'region with negative feedback, the two input '
+          'terminal voltages are equal.\n\n'
+          'This does not mean the terminals are physically connected.',
+      formula: 'V+ = V−',
+    ),
+  ],
+);
+// Q1 Lesson 2 — Amplifier Configurations
+static const TheoryLesson amplifierConfigurations =
+    TheoryLesson(
+
+  id: 'q1_amplifier_configurations',
+  title: 'Inverting vs Non-Inverting',
+  description: 'Identify common amplifier configurations.',
+  masteryGroup: 1,
+
+  sections: [
+    LessonSection(
+      heading: 'Inverting amplifier',
+      content:
+          'The input signal is connected through R₁ '
+          'to the inverting terminal.\n\n'
+          'The non-inverting terminal is grounded, '
+          'and R₂ provides negative feedback.',
+      formula: 'Av = −R₂/R₁',
+    ),
+
+    LessonSection(
+      heading: 'Non-inverting amplifier',
+      content:
+          'The input signal is connected directly '
+          'to the non-inverting terminal.\n\n'
+          'The output remains in phase with the input.',
+      formula: 'Av = 1 + R₂/R₁',
+    ),
+
+    LessonSection(
+      heading: 'Calculating output voltage',
+      content:
+          'Once the closed-loop voltage gain is known, '
+          'multiply it by the input voltage to obtain '
+          'the output voltage, assuming linear operation.',
+      formula: 'Vout = Av × Vin',
+    ),
+
+    LessonSection(
+      heading: 'Input resistance',
+      content:
+          'For the standard ideal inverting amplifier, '
+          'the input resistance is R₁.\n\n'
+          'For the ideal non-inverting amplifier, '
+          'the input resistance is infinite.',
+      formula: 'Inverting: Rin = R₁\n'
+          'Non-inverting: Rin → ∞',
+    ),
+  ],
+);
+
   // List of available theory lessons.
   static const List<TheoryLesson> allLessons = [
-    energyStorageBasics,
-    initialFinalConditions,
-    timeConstant,
-  ];
+  opAmpBasics,
+  amplifierConfigurations,
+  energyStorageBasics,
+  initialFinalConditions,
+  timeConstant,
+];
 }

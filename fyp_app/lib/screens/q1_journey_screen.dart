@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:fyp_app/screens/op_amp_simulator_screen.dart';
 import 'package:fyp_app/screens/guided_pyp_screen.dart';
 import 'package:fyp_app/app_state.dart';
+import 'package:fyp_app/screens/theory_lesson_screen.dart';
+import 'package:fyp_app/data/theory_lesson_bank.dart';
 
 class Q1JourneyScreen extends StatelessWidget {
   const Q1JourneyScreen({super.key});
@@ -107,11 +109,23 @@ class Q1JourneyScreen extends StatelessWidget {
               context: context,
               title: 'Op-Amp Basics',
               subtitle: 'Introduction to ideal op-amp behaviour',
-              icon: Icons.check,
-              completed: true,
-            ),
+              icon: Icons.school_outlined,
 
-            _buildConnector(),
+              completed: appState.isLessonCompleted(
+                TheoryLessonBank.opAmpBasics.id,
+              ),
+
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const TheoryLessonScreen(
+                      lesson: TheoryLessonBank.opAmpBasics,
+                    ),
+                  ),
+                );
+              },
+            ),
 
             // Lesson 2
             _buildJourneyNode(
@@ -119,10 +133,22 @@ class Q1JourneyScreen extends StatelessWidget {
               title: 'Inverting vs Non-Inverting',
               subtitle: 'Learn how to identify each configuration',
               icon: Icons.school_outlined,
-              completed: false,
-            ),
 
-            _buildConnector(),
+              completed: appState.isLessonCompleted( TheoryLessonBank.amplifierConfigurations.id, ),
+              // Unlock after completing the previous theory lesson.
+              locked: !appState.isLessonCompleted( TheoryLessonBank.opAmpBasics.id, ),
+
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const TheoryLessonScreen(
+                      lesson: TheoryLessonBank.amplifierConfigurations,
+                    ),
+                  ),
+                );
+              },
+            ),
 
             // Simulator
             _buildJourneyNode(
@@ -151,7 +177,7 @@ class Q1JourneyScreen extends StatelessWidget {
               title: 'Guided PYP',
               subtitle: '2025/26 Semester 2 - Q1(a)',
               icon: Icons.description_outlined,
-              completed: false,
+              completed: appState.isQuestionCompleted( '2526_s2_q1a', ),
 
               onTap: () {
                 Navigator.push(
