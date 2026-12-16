@@ -35,6 +35,59 @@ class AppState extends ChangeNotifier {
 final Set<String> completedQuestionIds = {};
 // Stores the IDs of completed theory lessons.
 final Set<String> completedLessonIds = {};
+// ------------------------------------------------------------
+// CHECKPOINT TRACKING
+// ------------------------------------------------------------
+
+// Store the highest score achieved for each checkpoint.
+final Map<String, double> _checkpointBestScores = {};
+
+// Store the IDs of passed checkpoints.
+final Set<String> _passedCheckpointIds = {};
+
+// Retrieve the student's best score.
+double bestCheckpointScore(String checkpointId) {
+  return _checkpointBestScores[checkpointId] ?? 0.0;
+}
+
+// Check whether a checkpoint has been passed.
+bool isCheckpointPassed(String checkpointId) {
+  return _passedCheckpointIds.contains(checkpointId);
+}
+
+// Record the result of a checkpoint attempt.
+int recordCheckpointResult({
+  required String checkpointId,
+  required double score,
+  required double passingScore,
+  required int xpReward,
+}) {
+  final previousBest = bestCheckpointScore(checkpointId);
+
+  // Only replace the best score if the student improves.
+  if (score > previousBest) {
+    _checkpointBestScores[checkpointId] = score;
+  }
+
+  int earnedXp = 0;
+
+  // Reward XP only for the first successful attempt.
+  if (score >= passingScore &&
+      !isCheckpointPassed(checkpointId)) {
+
+    _passedCheckpointIds.add(checkpointId);
+
+    xp += xpReward;
+    earnedXp = xpReward;
+  }
+
+  // A submitted assessment counts as today's learning activity.
+  dailyGoalCompleted = true;
+
+  notifyListeners();
+
+  return earnedXp;
+}
 
 // Check whether a particular lesson is completed.
 bool isLessonCompleted(String lessonId) {

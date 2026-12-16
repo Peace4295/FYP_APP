@@ -5,6 +5,8 @@ import 'package:fyp_app/screens/guided_pyp_screen.dart';
 import 'package:fyp_app/data/guided_question_bank.dart';
 import 'package:fyp_app/screens/theory_lesson_screen.dart';
 import 'package:fyp_app/data/theory_lesson_bank.dart';
+import 'package:fyp_app/screens/checkpoint_screen.dart';
+import 'package:fyp_app/data/checkpoint_bank.dart';
 
 class Q2JourneyScreen extends StatelessWidget {
   const Q2JourneyScreen({super.key});
@@ -200,13 +202,39 @@ class Q2JourneyScreen extends StatelessWidget {
 
           // Final Checkpoint
           _buildJourneyNode(
-            context: context,
-            title: 'Q2 Checkpoint',
-            subtitle: 'Test your understanding of transient analysis',
-            icon: Icons.emoji_events_outlined,
-            completed: false,
-            locked: true,
-          ),
+  context: context,
+  title: 'Q2 Checkpoint',
+  subtitle: 'Test your understanding independently',
+  icon: Icons.emoji_events_outlined,
+
+  completed: appState.isCheckpointPassed(
+    CheckpointBank.q2Checkpoint.id,
+  ),
+
+  // Unlock after completing all three theory lessons.
+  locked: !(
+    appState.isLessonCompleted(
+      TheoryLessonBank.energyStorageBasics.id,
+    ) &&
+    appState.isLessonCompleted(
+      TheoryLessonBank.initialFinalConditions.id,
+    ) &&
+    appState.isLessonCompleted(
+      TheoryLessonBank.timeConstant.id,
+    )
+  ),
+
+  onTap: () {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const CheckpointScreen(
+          checkpoint: CheckpointBank.q2Checkpoint,
+        ),
+      ),
+    );
+  },
+),
                         ],
                       ),
                     ),

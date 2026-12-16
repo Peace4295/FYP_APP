@@ -4,6 +4,8 @@ import 'package:fyp_app/screens/guided_pyp_screen.dart';
 import 'package:fyp_app/app_state.dart';
 import 'package:fyp_app/screens/theory_lesson_screen.dart';
 import 'package:fyp_app/data/theory_lesson_bank.dart';
+import 'package:fyp_app/screens/checkpoint_screen.dart';
+import 'package:fyp_app/data/checkpoint_bank.dart';
 
 class Q1JourneyScreen extends StatelessWidget {
   const Q1JourneyScreen({super.key});
@@ -193,13 +195,34 @@ class Q1JourneyScreen extends StatelessWidget {
 
             // Final checkpoint
             _buildJourneyNode(
-              context: context,
-              title: 'Q1 Checkpoint',
-              subtitle: 'Complete the Q1 mastery challenge',
-              icon: Icons.emoji_events_outlined,
-              completed: false,
-              locked: true,
-            ),
+            context: context,
+            title: 'Q1 Checkpoint',
+            subtitle: 'Test your understanding independently',
+            icon: Icons.emoji_events_outlined,
+
+            completed: appState.isCheckpointPassed( CheckpointBank.q1Checkpoint.id, ),
+
+          // Unlock when both theory lessons are completed.
+          locked: !(
+            appState.isLessonCompleted(
+              TheoryLessonBank.opAmpBasics.id,
+            ) &&
+            appState.isLessonCompleted(
+              TheoryLessonBank.amplifierConfigurations.id,
+            )
+          ),
+
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const CheckpointScreen(
+                  checkpoint: CheckpointBank.q1Checkpoint,
+                ),
+              ),
+            );
+          },
+        ),
           ],
         ),
       ),
