@@ -319,6 +319,140 @@ static const TheoryLesson phasorBasics = TheoryLesson(
     ),
   ],
 );
+// Q3 Lesson 2 — Complex Impedance & AC Analysis
+static const TheoryLesson complexImpedance = TheoryLesson(
+  id: 'q3_complex_impedance',
+  title: 'Complex Impedance & AC Analysis',
+  description: 'Understand circuit components in AC analysis.',
+  masteryGroup: 3,
+
+  sections: [
+    LessonSection(
+      heading: 'What is impedance?',
+      content:
+          'Impedance describes the opposition of a circuit '
+          'to alternating current.\n\n'
+          'It consists of resistance R and reactance X, '
+          'and is measured in ohms.',
+      formula: 'Z = R + jX',
+    ),
+
+    LessonSection(
+      heading: 'Resistor impedance',
+      content:
+          'An ideal resistor has purely real impedance. '
+          'Its voltage and current are in phase.',
+      formula: 'ZR = R',
+    ),
+
+    LessonSection(
+      heading: 'Inductor impedance',
+      content:
+          'Inductive reactance increases with frequency.\n\n'
+          'For an ideal inductor, voltage leads current '
+          'by 90 degrees.',
+      formula: 'ZL = jωL',
+    ),
+
+    LessonSection(
+      heading: 'Capacitor impedance',
+      content:
+          'Capacitive reactance magnitude decreases '
+          'as frequency increases.\n\n'
+          'For an ideal capacitor, current leads voltage '
+          'by 90 degrees.',
+      formula: 'ZC = 1/(jωC) = −j/(ωC)',
+    ),
+
+    LessonSection(
+      heading: 'Series RLC impedance',
+      content:
+          'For a series RLC circuit, add the individual '
+          'component impedances to obtain the total impedance.',
+      formula: 'Z = R + j(ωL − 1/ωC)',
+    ),
+
+    LessonSection(
+      heading: 'AC Ohm’s Law',
+      content:
+          'Ohm’s Law can also be applied using complex '
+          'phasors and impedance.\n\n'
+          'The resulting current has both a magnitude '
+          'and a phase angle.',
+      formula: 'I = V/Z',
+    ),
+  ],
+);
+// Q3 Lesson 3 — Transfer Functions & Frequency Response
+static const TheoryLesson transferFunctions = TheoryLesson(
+  id: 'q3_transfer_functions',
+  title: 'Transfer Functions & Frequency Response',
+  description: 'Understand circuit behaviour across frequencies.',
+  masteryGroup: 3,
+
+  sections: [
+    LessonSection(
+      heading: 'What is a transfer function?',
+      content:
+          'A transfer function describes the relationship '
+          'between a system input and output in the '
+          'Laplace domain, assuming zero initial conditions.',
+      formula: 'H(s) = Vout(s)/Vin(s)',
+    ),
+
+    LessonSection(
+      heading: 'Frequency response',
+      content:
+          'Frequency response describes how a stable circuit '
+          'responds to sinusoidal inputs at different frequencies.\n\n'
+          'It can be obtained by substituting s = jω '
+          'into the transfer function.',
+      formula: 'H(jω)',
+    ),
+
+    LessonSection(
+      heading: 'Magnitude and phase response',
+      content:
+          'Magnitude describes how much the circuit '
+          'amplifies or attenuates the input signal.\n\n'
+          'Phase describes the phase shift introduced '
+          'by the circuit.',
+      formula: 'Magnitude = |H(jω)|\n'
+          'Phase = ∠H(jω)',
+    ),
+
+    LessonSection(
+      heading: 'RC low-pass filter',
+      content:
+          'An RC circuit with the output measured across '
+          'the capacitor behaves as a low-pass filter.\n\n'
+          'Low-frequency signals pass through more easily '
+          'than high-frequency signals.',
+      formula: 'H(s) = 1/(1 + sRC)',
+    ),
+
+    LessonSection(
+      heading: 'Cutoff frequency',
+      content:
+          'For a first-order RC low-pass filter, the cutoff '
+          'frequency occurs when the magnitude falls to '
+          'approximately 70.7% of its DC gain.\n\n'
+          'This corresponds to approximately −3 dB.',
+      formula: 'fc = 1/(2πRC)',
+    ),
+
+    LessonSection(
+      heading: 'Series RLC resonance',
+      content:
+          'Resonance occurs when inductive reactance '
+          'and capacitive reactance cancel each other.\n\n'
+          'At resonance, the impedance of a series RLC '
+          'circuit is purely resistive and its current '
+          'magnitude is maximised for a fixed supply voltage.',
+      formula: 'f₀ = 1/(2π√LC)',
+    ),
+  ],
+);
 
   // List of available theory lessons.
   static const List<TheoryLesson> allLessons = [
@@ -328,5 +462,7 @@ static const TheoryLesson phasorBasics = TheoryLesson(
   initialFinalConditions,
   timeConstant,
   phasorBasics,
+  complexImpedance,
+  transferFunctions,
 ];
 }

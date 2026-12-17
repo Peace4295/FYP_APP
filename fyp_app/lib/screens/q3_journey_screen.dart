@@ -67,15 +67,53 @@ class Q3JourneyScreen extends StatelessWidget {
               // Lesson 2
               _buildJourneyNode(
                 title: 'Complex Impedance & AC Analysis',
-                subtitle: 'Coming soon',
+                subtitle: 'Understand impedance in AC circuits',
                 icon: Icons.bolt,
+
+                completed: appState.isLessonCompleted(
+                  TheoryLessonBank.complexImpedance.id,
+                ),
+
+                locked: !appState.isLessonCompleted(
+                  TheoryLessonBank.phasorBasics.id,
+                ),
+
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const TheoryLessonScreen(
+                        lesson: TheoryLessonBank.complexImpedance,
+                      ),
+                    ),
+                  );
+                },
               ),
 
               // Lesson 3
               _buildJourneyNode(
                 title: 'Transfer Functions & Frequency Response',
-                subtitle: 'Coming soon',
+                subtitle: 'Understand circuit responses across frequencies',
                 icon: Icons.show_chart,
+
+                completed: appState.isLessonCompleted(
+                  TheoryLessonBank.transferFunctions.id,
+                ),
+
+                locked: !appState.isLessonCompleted(
+                  TheoryLessonBank.complexImpedance.id,
+                ),
+
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const TheoryLessonScreen(
+                        lesson: TheoryLessonBank.transferFunctions,
+                      ),
+                    ),
+                  );
+                },
               ),
 
               // Simulator
@@ -107,42 +145,56 @@ class Q3JourneyScreen extends StatelessWidget {
 
   // Reusable journey node
   Widget _buildJourneyNode({
-    required String title,
-    required String subtitle,
-    required IconData icon,
-    bool completed = false,
-    VoidCallback? onTap,
-  }) {
-    return Card(
-      child: ListTile(
-        enabled: onTap != null,
-        onTap: onTap,
+  required String title,
+  required String subtitle,
+  required IconData icon,
+  bool completed = false,
+  bool locked = false,
+  VoidCallback? onTap,
+}) {
+  return Card(
+    child: ListTile(
+      enabled: !locked && onTap != null,
 
-        leading: CircleAvatar(
-          backgroundColor: completed
-              ? Colors.green.shade100
-              : Colors.grey.shade200,
+      onTap: locked ? null : onTap,
 
-          child: Icon(
-            completed ? Icons.check : icon,
-          ),
-        ),
+      leading: CircleAvatar(
+        backgroundColor: completed
+            ? Colors.green.shade100
+            : locked || onTap == null
+                ? Colors.grey.shade200
+                : Colors.indigo.shade100,
 
-        title: Text(
-          title,
-          style: const TextStyle(
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-
-        subtitle: Text(subtitle),
-
-        trailing: Icon(
-          onTap == null
-              ? Icons.lock_outline
-              : Icons.chevron_right,
+        child: Icon(
+          completed
+              ? Icons.check
+              : locked
+                  ? Icons.lock_outline
+                  : icon,
         ),
       ),
-    );
-  }
+
+      title: Text(
+        title,
+        style: const TextStyle(
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+
+      subtitle: Text(
+        locked
+            ? 'Complete the previous theory lesson first'
+            : subtitle,
+      ),
+
+      trailing: Icon(
+        locked
+            ? Icons.lock_outline
+            : onTap == null
+                ? Icons.hourglass_empty
+                : Icons.chevron_right,
+      ),
+    ),
+  );
+}
 }
