@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:fyp_app/app_state.dart';
 import 'package:fyp_app/screens/theory_lesson_screen.dart';
 import 'package:fyp_app/data/theory_lesson_bank.dart';
+import 'package:fyp_app/screens/rlc_simulator_screen.dart';
 
 class Q3JourneyScreen extends StatelessWidget {
   const Q3JourneyScreen({super.key});
@@ -118,9 +119,19 @@ class Q3JourneyScreen extends StatelessWidget {
 
               // Simulator
               _buildJourneyNode(
-                title: 'AC Circuit Simulator',
-                subtitle: 'Coming soon',
+                title: 'Series RLC Simulator',
+                subtitle: 'Explore impedance, phase and resonance',
                 icon: Icons.science_outlined,
+
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) =>
+                          const RlcSimulatorScreen(),
+                    ),
+                  );
+                },
               ),
 
               // Guided PYP
