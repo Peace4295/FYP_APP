@@ -3,6 +3,8 @@ import 'package:fyp_app/app_state.dart';
 import 'package:fyp_app/screens/theory_lesson_screen.dart';
 import 'package:fyp_app/data/theory_lesson_bank.dart';
 import 'package:fyp_app/screens/rlc_simulator_screen.dart';
+import 'package:fyp_app/screens/guided_pyp_screen.dart';
+import 'package:fyp_app/data/guided_question_bank.dart';
 
 class Q3JourneyScreen extends StatelessWidget {
   const Q3JourneyScreen({super.key});
@@ -116,7 +118,31 @@ class Q3JourneyScreen extends StatelessWidget {
                   );
                 },
               ),
+              // Lesson 4 — Maximum Power Transfer
+              _buildJourneyNode(
+                title: 'Maximum Power Transfer',
+                subtitle: 'Determine the optimal load resistance',
+                icon: Icons.electric_bolt,
 
+                completed: appState.isLessonCompleted(
+                  TheoryLessonBank.maximumPowerTransfer.id,
+                ),
+
+                locked: !appState.isLessonCompleted(
+                  TheoryLessonBank.transferFunctions.id,
+                ),
+
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const TheoryLessonScreen(
+                        lesson: TheoryLessonBank.maximumPowerTransfer,
+                      ),
+                    ),
+                  );
+                },
+              ),
               // Simulator
               _buildJourneyNode(
                 title: 'Series RLC Simulator',
@@ -136,10 +162,25 @@ class Q3JourneyScreen extends StatelessWidget {
 
               // Guided PYP
               _buildJourneyNode(
-                title: 'Guided PYP',
-                subtitle: 'Coming soon',
-                icon: Icons.description_outlined,
+              title: 'Guided PYP',
+              subtitle: '2025/26 Sem 2 · Q3(b)',
+              icon: Icons.description_outlined,
+
+              completed: appState.isQuestionCompleted(
+                GuidedQuestionBank.q3MaxPower.id,
               ),
+
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const GuidedPypScreen(
+                      question: GuidedQuestionBank.q3MaxPower,
+                    ),
+                  ),
+                );
+              },
+            ),
 
               // Checkpoint
               _buildJourneyNode(

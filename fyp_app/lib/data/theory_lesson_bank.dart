@@ -454,8 +454,102 @@ static const TheoryLesson transferFunctions = TheoryLesson(
   ],
 );
 
+
+// Q3 Lesson 4 — Maximum Power Transfer
+static const TheoryLesson maximumPowerTransfer = TheoryLesson(
+  id: 'q3_maximum_power_transfer',
+  title: 'Maximum Power Transfer',
+  description: 'Determine the load that receives maximum power.',
+  masteryGroup: 3,
+
+  sections: [
+    LessonSection(
+      heading: 'Thévenin equivalent circuit',
+      content:
+          'A linear two-terminal circuit can be represented '
+          'by an equivalent voltage source Vth in series '
+          'with an equivalent impedance Zth.\n\n'
+          'This simplifies calculations involving '
+          'different load impedances.',
+      formula: 'Zth = Rth + jXth',
+    ),
+
+    LessonSection(
+      heading: 'Finding Thévenin voltage',
+      content:
+          'Disconnect the load from the circuit.\n\n'
+          'Calculate the open-circuit voltage across '
+          'the load terminals. This is the Thévenin voltage.',
+      formula: 'Vth = Voc',
+    ),
+
+    LessonSection(
+      heading: 'Finding Thévenin impedance',
+      content:
+          'Deactivate all independent sources.\n\n'
+          'Replace ideal independent voltage sources '
+          'with short circuits and independent current '
+          'sources with open circuits.\n\n'
+          'Calculate the equivalent impedance seen '
+          'from the load terminals.\n\n'
+          'Dependent sources must remain active. '
+          'A test source may be needed to determine Zth.',
+    ),
+
+    LessonSection(
+      heading: 'Complex load matching',
+      content:
+          'For a source network with positive Thévenin '
+          'resistance, maximum average power is delivered '
+          'when the adjustable load impedance equals '
+          'the complex conjugate of the Thévenin impedance.\n\n'
+          'The resistive components are equal, while '
+          'the reactive components cancel.',
+      formula: 'ZL = Zth* = Rth − jXth',
+    ),
+
+    LessonSection(
+      heading: 'Purely resistive load',
+      content:
+          'Some examination questions restrict the load '
+          'to a resistor.\n\n'
+          'In this situation, the load cannot cancel '
+          'the reactive component of the source impedance.\n\n'
+          'Instead, the optimal load resistance equals '
+          'the magnitude of the Thévenin impedance.',
+      formula: 'RL = |Zth| = √(Rth² + Xth²)',
+    ),
+
+    LessonSection(
+      heading: 'Calculating average power',
+      content:
+          'Average power absorbed by a resistor can '
+          'be calculated using its RMS current.\n\n'
+          'First calculate the current using the '
+          'total series impedance, then calculate power.',
+      formula: 'Irms = |Vth| / |Zth + RL|\n'
+          'P = Irms² × RL',
+    ),
+
+    LessonSection(
+      heading: 'Worked example',
+      content:
+          'Suppose a circuit has a Thévenin RMS voltage '
+          'of 10 V and an impedance of 12 + j5 Ω.\n\n'
+          'For a purely resistive load:\n\n'
+          'RL = √(12² + 5²) = 13 Ω\n\n'
+          'Total impedance = 25 + j5 Ω\n\n'
+          'Irms = 10 / √(25² + 5²)\n\n'
+          'The maximum average power absorbed '
+          'by the resistor is 2 W.',
+      formula: 'Pmax = Irms² × 13 = 2 W',
+    ),
+  ],
+);
+
+
   // List of available theory lessons.
-  static const List<TheoryLesson> allLessons = [
+static const List<TheoryLesson> allLessons = [
   opAmpBasics,
   amplifierConfigurations,
   energyStorageBasics,
@@ -464,5 +558,6 @@ static const TheoryLesson transferFunctions = TheoryLesson(
   phasorBasics,
   complexImpedance,
   transferFunctions,
+  maximumPowerTransfer,
 ];
 }

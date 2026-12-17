@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:fyp_app/screens/q1_journey_screen.dart';
 import 'package:fyp_app/screens/q2_journey_screen.dart';
+import 'package:fyp_app/screens/q3_journey_screen.dart';
 import 'package:fyp_app/app_state.dart';
 import 'package:fyp_app/screens/op_amp_simulator_screen.dart';
 import 'package:fyp_app/screens/rc_transient_simulator_screen.dart';
-import 'package:fyp_app/screens/q3_journey_screen.dart';
+import 'package:fyp_app/screens/rlc_simulator_screen.dart';
+
+
 
 class CircuitLabScreen extends StatefulWidget {
   const CircuitLabScreen({super.key});
@@ -321,6 +324,24 @@ Widget build(BuildContext context) {
               context,
               MaterialPageRoute(
                 builder: (context) => const OpAmpSimulatorScreen(),
+              ),
+            );
+          },
+        ),
+        const SizedBox(height: 12),
+
+        _buildSimulatorCard(
+          title: 'Series RLC Simulator',
+          subtitle: 'Explore impedance, phase and resonance',
+          icon: Icons.show_chart,
+          available: true,
+
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) =>
+                    const RlcSimulatorScreen(),
               ),
             );
           },

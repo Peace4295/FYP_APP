@@ -228,9 +228,136 @@ static const GuidedQuestion q2Rc = GuidedQuestion(
   ],
 );
 
+
+static const GuidedQuestion q3MaxPower = GuidedQuestion(
+  id: '2526_s2_q3b',
+  year: '2025/26',
+  semester: 2,
+  questionNumber: 'Q3(b)',
+  topic: 'Maximum Average Power Transfer',
+  masteryGroup: 3,
+  circuitImage: 'assets/circuits/q3_max_power.png',
+
+  steps: [
+    QuestionStep(
+      question:
+          'The current source operates at 50 Hz. '
+          'What is the angular frequency?',
+      options: [
+        '50 rad/s',
+        '157.08 rad/s',
+        '314.16 rad/s',
+        '628.32 rad/s',
+      ],
+      correctOption: 2,
+      explanation:
+          'Angular frequency is ω = 2πf. '
+          'Therefore, ω = 2π(50) = 314.16 rad/s.',
+    ),
+
+    QuestionStep(
+      question:
+          'To find the Thévenin impedance seen by R, '
+          'how should the independent current source '
+          'be deactivated?',
+      options: [
+        'Replace it with a short circuit',
+        'Replace it with an open circuit',
+        'Replace it with a resistor',
+        'Leave it unchanged',
+      ],
+      correctOption: 1,
+      explanation:
+          'An ideal independent current source is '
+          'replaced by an open circuit when calculating '
+          'Thévenin impedance.',
+    ),
+
+    QuestionStep(
+      question:
+          'The 1.7 mF capacitor and 5 mH inductor '
+          'are connected in parallel. What is their '
+          'equivalent impedance at 50 Hz?',
+      options: [
+        'j9.75 Ω',
+        '−j9.75 Ω',
+        '9.75 Ω',
+        'j1.57 Ω',
+      ],
+      correctOption: 0,
+      explanation:
+          'The equivalent admittance is '
+          'Y = jωC + 1/(jωL). '
+          'Substituting the component values gives '
+          'Y ≈ −j0.10255 S. '
+          'Therefore, Z = 1/Y ≈ j9.75 Ω.',
+    ),
+
+    QuestionStep(
+      question:
+          'What is the Thévenin impedance seen '
+          'by the load resistor R?',
+      options: [
+        '36 Ω',
+        'j9.75 Ω',
+        '36 − j9.75 Ω',
+        '36 + j9.75 Ω',
+      ],
+      correctOption: 3,
+      explanation:
+          'The 36 Ω resistor is in series with '
+          'the equivalent parallel LC impedance. '
+          'Therefore, Zth = 36 + j9.75 Ω.',
+    ),
+
+    QuestionStep.numerical(
+      question:
+          'The load R is restricted to a purely '
+          'resistive load. Calculate the resistance '
+          'that maximises average power transfer.',
+      numericAnswer: 37.30,
+      tolerance: 0.05,
+      unit: 'Ω',
+      explanation:
+          'For a purely resistive load, R = |Zth|. '
+          'R = √(36² + 9.75²) ≈ 37.30 Ω.',
+    ),
+
+    QuestionStep.numerical(
+      question:
+          'With the load disconnected, calculate '
+          'the magnitude of the Thévenin RMS voltage.',
+      numericAnswer: 87.76,
+      tolerance: 0.1,
+      unit: 'V',
+      explanation:
+          'With the load disconnected, no current flows '
+          'through the 36 Ω resistor. '
+          'The source current flows through the parallel '
+          'LC network. '
+          '|Vth| = 9 × 9.7514 ≈ 87.76 V.',
+    ),
+
+    QuestionStep.numerical(
+      question:
+          'Calculate the maximum average power '
+          'absorbed by the load resistor.',
+      numericAnswer: 52.54,
+      tolerance: 0.1,
+      unit: 'W',
+      explanation:
+          'P = |Vth|²R / [(36 + R)² + 9.75²]. '
+          'Substituting R = 37.30 Ω and '
+          '|Vth| = 87.76 V gives approximately 52.54 W.',
+    ),
+  ],
+);
+
+
   // List of all available guided questions.
   static const List<GuidedQuestion> allQuestions = [
     q1OpAmp,
     q2Rc,
+    q3MaxPower,
   ];
 }
