@@ -288,15 +288,21 @@ Widget build(BuildContext context) {
 
             // Instead of repeating the same code three times,
             // we use a helper function below.
-            _buildMasteryRow( title: 'Q1 Mastery', progress: appState.q1Mastery, ),
+            _buildMasteryRow( title: 'Q1 Mastery',
+             progress: appState.q1Mastery, 
+             checkpointId: 'q1_checkpoint', ),
 
             const SizedBox(height: 16),
 
-           _buildMasteryRow( title: 'Q2 Mastery', progress: appState.q2Mastery, ),
+           _buildMasteryRow( title: 'Q2 Mastery', 
+             progress: appState.q2Mastery, 
+             checkpointId: 'q2_checkpoint', ),
 
             const SizedBox(height: 16),
 
-            _buildMasteryRow( title: 'Q3 Mastery', progress: appState.q3Mastery, ),
+            _buildMasteryRow( title: 'Q3 Mastery', 
+             progress: appState.q3Mastery, 
+             checkpointId: 'q3_checkpoint', ),
 
           ], // closes children
         ),   // closes ListView
@@ -316,9 +322,9 @@ Widget build(BuildContext context) {
   Widget _buildMasteryRow({
     required String title,
     required double progress,
+    required String checkpointId,
   }) {
-    // Convert 0.50 into 50, 0.25 into 25, etc.
-    final percentage = (progress * 100).round();
+   
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -332,7 +338,9 @@ Widget build(BuildContext context) {
                 fontWeight: FontWeight.w600,
               ),
             ),
-            Text('$percentage%'),
+            Text(
+  appState.masteryLabelFor(checkpointId),
+),
           ],
         ),
 

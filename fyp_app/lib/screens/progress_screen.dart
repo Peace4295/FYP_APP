@@ -96,11 +96,12 @@ class ProgressScreen extends StatelessWidget {
 
                 const SizedBox(height: 18),
 
-                _buildMasterySection(
-                  title: 'Q1 Mastery',
-                  subtitle: 'Circuit Fundamentals & Amplifiers',
-                  progress: appState.q1Mastery,
-                ),
+              _buildMasterySection(
+                title: 'Q1 Mastery',
+                subtitle: 'Circuit Fundamentals & Amplifiers',
+                progress: appState.q1Mastery,
+                checkpointId: 'q1_checkpoint',
+              ),
 
                 const SizedBox(height: 22),
 
@@ -108,6 +109,7 @@ class ProgressScreen extends StatelessWidget {
                   title: 'Q2 Mastery',
                   subtitle: 'Transient & Switching Analysis',
                   progress: appState.q2Mastery,
+                  checkpointId: 'q2_checkpoint',
                 ),
 
                 const SizedBox(height: 22),
@@ -116,6 +118,7 @@ class ProgressScreen extends StatelessWidget {
                   title: 'Q3 Mastery',
                   subtitle: 'AC & Network Analysis',
                   progress: appState.q3Mastery,
+                  checkpointId: 'q3_checkpoint',
                 ),
 
                 const SizedBox(height: 28),
@@ -258,52 +261,51 @@ class ProgressScreen extends StatelessWidget {
   // MASTERY SECTION
   // ============================================================
   Widget _buildMasterySection({
-    required String title,
-    required String subtitle,
-    required double progress,
-  }) {
-    final percentage = (progress * 100).round();
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              title,
-              style: const TextStyle(
-                fontWeight: FontWeight.bold,
-              ),
+  required String title,
+  required String subtitle,
+  required double progress,
+  required String checkpointId,
+}) {
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            title,
+            style: const TextStyle(
+              fontWeight: FontWeight.bold,
             ),
-
-            Text(
-              '$percentage%',
-              style: const TextStyle(
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-          ],
-        ),
-
-        const SizedBox(height: 4),
-
-        Text(
-          subtitle,
-          style: const TextStyle(
-            fontSize: 12,
-            color: Colors.grey,
           ),
-        ),
 
-        const SizedBox(height: 10),
+          Text(
+            appState.masteryLabelFor(checkpointId),
+            style: const TextStyle(
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ],
+      ),
 
-        LinearProgressIndicator(
-          value: progress,
-          minHeight: 8,
-          borderRadius: BorderRadius.circular(10),
+      const SizedBox(height: 4),
+
+      Text(
+        subtitle,
+        style: const TextStyle(
+          fontSize: 12,
+          color: Colors.grey,
         ),
-      ],
-    );
-  }
+      ),
+
+      const SizedBox(height: 10),
+
+      LinearProgressIndicator(
+        value: progress,
+        minHeight: 8,
+        borderRadius: BorderRadius.circular(10),
+      ),
+    ],
+  );
+}
 }

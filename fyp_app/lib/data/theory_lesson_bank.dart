@@ -258,6 +258,68 @@ static const TheoryLesson amplifierConfigurations =
   ],
 );
 
+// Q3 Lesson 1 — Phasor Fundamentals
+static const TheoryLesson phasorBasics = TheoryLesson(
+  id: 'q3_phasor_basics',
+  title: 'Phasor Fundamentals',
+  description: 'Understand sinusoidal signals and phasors.',
+  masteryGroup: 3,
+
+  sections: [
+    LessonSection(
+      heading: 'Sinusoidal signals',
+      content:
+          'Alternating voltage and current can be '
+          'represented using sinusoidal functions.\n\n'
+          'A sinusoidal signal has an amplitude, '
+          'angular frequency and phase angle.',
+      formula: 'v(t) = Vm cos(ωt + φ)',
+    ),
+
+    LessonSection(
+      heading: 'Angular frequency',
+      content:
+          'Frequency describes the number of cycles '
+          'completed per second.\n\n'
+          'Angular frequency is measured in radians '
+          'per second.',
+      formula: 'ω = 2πf',
+    ),
+
+    LessonSection(
+      heading: 'What is a phasor?',
+      content:
+          'A phasor represents the magnitude and phase '
+          'of a sinusoidal signal at a fixed frequency.\n\n'
+          'Phasors simplify steady-state AC circuit '
+          'analysis by removing the explicit time '
+          'dependence.',
+      formula: 'V = Vrms ∠ φ',
+    ),
+
+    LessonSection(
+      heading: 'Peak and RMS values',
+      content:
+          'For a sinusoidal signal, the RMS value '
+          'is the peak amplitude divided by √2.\n\n'
+          'We will use RMS magnitudes and a cosine '
+          'reference for our phasors in this lesson.',
+      formula: 'Vrms = Vm / √2',
+    ),
+
+    LessonSection(
+      heading: 'Understanding phase difference',
+      content:
+          'Phase difference describes the relative '
+          'position of two sinusoidal signals of '
+          'the same frequency.\n\n'
+          'A signal with a larger phase angle leads '
+          'a signal with a smaller phase angle '
+          'when using the cosine convention.',
+    ),
+  ],
+);
+
   // List of available theory lessons.
   static const List<TheoryLesson> allLessons = [
   opAmpBasics,
@@ -265,5 +327,6 @@ static const TheoryLesson amplifierConfigurations =
   energyStorageBasics,
   initialFinalConditions,
   timeConstant,
+  phasorBasics,
 ];
 }

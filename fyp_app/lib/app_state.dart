@@ -22,9 +22,10 @@ class AppState extends ChangeNotifier {
   // CURRENT USER PROGRESS
   // ------------------------------------------------------------
 
-  double q1Mastery = 0.50;
-  double q2Mastery = 0.25;
-  double q3Mastery = 0.00;
+// Mastery is based on the student's best checkpoint score.
+double get q1Mastery { return bestCheckpointScore('q1_checkpoint'); }
+double get q2Mastery { return bestCheckpointScore('q2_checkpoint'); }
+double get q3Mastery { return bestCheckpointScore('q3_checkpoint'); }
 
   int xp = 120;
   int streak = 5;
@@ -49,6 +50,20 @@ final Set<String> _passedCheckpointIds = {};
 double bestCheckpointScore(String checkpointId) {
   return _checkpointBestScores[checkpointId] ?? 0.0;
 }
+// Check whether the student has attempted a checkpoint.
+bool hasAttemptedCheckpoint(String checkpointId) {
+  return _checkpointBestScores.containsKey(checkpointId);
+}
+// Return a readable mastery status.
+String masteryLabelFor(String checkpointId) {
+  if (!hasAttemptedCheckpoint(checkpointId)) {
+    return 'Not yet assessed';
+  }
+
+  final score = bestCheckpointScore(checkpointId);
+
+  return '${(score * 100).round()}%';
+}
 
 // Check whether a checkpoint has been passed.
 bool isCheckpointPassed(String checkpointId) {
@@ -65,9 +80,11 @@ int recordCheckpointResult({
   final previousBest = bestCheckpointScore(checkpointId);
 
   // Only replace the best score if the student improves.
-  if (score > previousBest) {
-    _checkpointBestScores[checkpointId] = score;
-  }
+  if (!hasAttemptedCheckpoint(checkpointId) ||
+    score > previousBest) {
+  _checkpointBestScores[checkpointId] = score;
+}
+
 
   int earnedXp = 0;
 
@@ -92,6 +109,35 @@ int recordCheckpointResult({
 // Check whether a particular lesson is completed.
 bool isLessonCompleted(String lessonId) {
   return completedLessonIds.contains(lessonId);
+}
+// Calculate the proportion of completed theory lessons.
+double learningProgressFor(List<String> lessonIds) {
+
+  if (lessonIds.isEmpty) {
+    return 0.0;
+  }
+
+  final completedCount = lessonIds.where((id) {
+    return isLessonCompleted(id);
+  }).length;
+
+  return completedCount / lessonIds.length;
+}
+// Q1 theory learning progress
+double get q1LearningProgress {
+  return learningProgressFor([
+    'q1_op_amp_basics',
+    'q1_amplifier_configurations',
+  ]);
+}
+
+// Q2 theory learning progress
+double get q2LearningProgress {
+  return learningProgressFor([
+    'q2_energy_storage_basics',
+    'q2_initial_final_conditions',
+    'q2_time_constant',
+  ]);
 }
 
 // Record theory lesson completion.
@@ -176,23 +222,6 @@ void completeGuidedPyp({
   completedQuestionIds.add(questionId);
   _inProgressSteps.remove(questionId);
 
-  // Update the relevant mastery group.
-  switch (masteryGroup) {
-    case 1:
-      q1Mastery = (q1Mastery + 0.10)
-          .clamp(0.0, 1.0).toDouble();
-      break;
-
-    case 2:
-      q2Mastery = (q2Mastery + 0.10)
-          .clamp(0.0, 1.0).toDouble();
-      break;
-
-    case 3:
-      q3Mastery = (q3Mastery + 0.10)
-          .clamp(0.0, 1.0).toDouble();
-      break;
-  }
 
   // Reward the student.
   xp += 20;

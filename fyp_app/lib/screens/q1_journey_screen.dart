@@ -66,7 +66,7 @@ class Q1JourneyScreen extends StatelessWidget {
             // OVERALL Q1 PROGRESS
             // --------------------------------------------------
             const Text(
-              'Your progress',
+              'Learning progress',
               style: TextStyle(
                 fontWeight: FontWeight.w600,
               ),
@@ -75,7 +75,7 @@ class Q1JourneyScreen extends StatelessWidget {
             const SizedBox(height: 8),
 
             LinearProgressIndicator(
-              value: appState.q1Mastery,
+              value: appState.q1LearningProgress,
               minHeight: 8,
             ),
 
@@ -84,8 +84,7 @@ class Q1JourneyScreen extends StatelessWidget {
             Align(
               alignment: Alignment.centerRight,
               child: Text(
-                '${(appState.q1Mastery * 100).round()}%',
-                style: const TextStyle(
+              '${(appState.q1LearningProgress * 100).round()}%',                  style: const TextStyle(
                   fontSize: 12,
                 ),
               ),

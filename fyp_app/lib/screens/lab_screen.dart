@@ -4,6 +4,7 @@ import 'package:fyp_app/screens/q2_journey_screen.dart';
 import 'package:fyp_app/app_state.dart';
 import 'package:fyp_app/screens/op_amp_simulator_screen.dart';
 import 'package:fyp_app/screens/rc_transient_simulator_screen.dart';
+import 'package:fyp_app/screens/q3_journey_screen.dart';
 
 class CircuitLabScreen extends StatefulWidget {
   const CircuitLabScreen({super.key});
@@ -157,6 +158,7 @@ Widget build(BuildContext context) {
           title: 'Q1 Mastery',
           subtitle: 'Circuit Fundamentals & Amplifiers',
           progress: appState.q1Mastery,
+          checkpointId: 'q1_checkpoint',
 
           // Q1 is functional in the MVP.
           onTap: () {
@@ -175,7 +177,7 @@ Widget build(BuildContext context) {
           title: 'Q2 Mastery',
           subtitle: 'Transient & Switching Analysis',
           progress: appState.q2Mastery,
-
+          checkpointId: 'q2_checkpoint',
           onTap: () {
             Navigator.push(
               context,
@@ -192,12 +194,14 @@ Widget build(BuildContext context) {
           title: 'Q3 Mastery',
           subtitle: 'AC & Network Analysis',
           progress: appState.q3Mastery,
+          checkpointId: 'q3_checkpoint',
 
           // Q3 will be developed after the interim MVP.
           onTap: () {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('Q3 Learning Journey coming soon.'),
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const Q3JourneyScreen(),
               ),
             );
           },
@@ -213,6 +217,7 @@ Widget build(BuildContext context) {
     required String title,
     required String subtitle,
     required double progress,
+    required String checkpointId,
 
     // VoidCallback means:
     // "a function that runs when something is tapped."
@@ -279,7 +284,7 @@ Widget build(BuildContext context) {
 
               Align(
                 alignment: Alignment.centerRight,
-                child: Text('$percentage%'),
+                child: Text(appState.masteryLabelFor(checkpointId)),
               ),
             ],
           ),
